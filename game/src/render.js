@@ -79,7 +79,9 @@ export function renderPanel(state) {
   const p = state.player;
   const region = REGIONS[p.region];
   const lines = [];
-  lines.push('WHEN THE MOUNTAIN CALLS');
+  lines.push('PASSFALL');
+  lines.push('9 regions - 3 quests - 3 gear gates');
+  lines.push('4 foe types - 6 foes - 10 corridors');
   lines.push(`Seed ${state.seed}   Turn ${state.turns}`);
   lines.push(`Region ${p.region + 1}/9: ${region.name}`);
   if (region.danger === 'frozen') lines.push('Danger: freezing cold (Warm Cloak)');
@@ -125,13 +127,13 @@ export function renderTitle(state) {
   return [
     '',
     '              /\\',
-    '             /  \\      WHEN THE MOUNTAIN CALLS',
+    '             /  \\      PASSFALL',
     '            / /\\ \\',
-    '           / /  \\ \\     An ASCII roguelike in nine regions.',
+    '           / /  \\ \\     Finish the quest and the pass',
     '          /_/    \\_\\',
-    '         //        \\\\    One adventurer (@). One quest per seed.',
-    '        //  ____    \\\\   Gear opens the way. The pass changes',
-    '       //  /    \\    \\\\  behind you. Death ends the run.',
+    '         //        \\\\    avalanches shut behind you: 2 corridors',
+    '        //  ____    \\\\   blocked, 1 shortcut, 2 fresh foes.',
+    '       //  /    \\    \\\\  9 regions, 3 quests, 3 gear, 4 foe types.',
     '',
     `  Seed ${state.seed} - Quest: ${state.quest.title}`,
     `  Target: ${state.quest.targetName} (region ${state.quest.target + 1})`,
