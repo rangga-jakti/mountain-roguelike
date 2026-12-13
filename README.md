@@ -1,14 +1,19 @@
-# When the Mountain Calls: The ASCII Roguelike
+# PASSFALL
+
+Finish the quest and the pass avalanches shut behind you: 2 corridors
+blocked, 1 rockfall shortcut, 2 fresh foes, and you still have to walk
+home alive.
 
 [![make.fun · u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890](https://make.fun/badge/u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890.svg)](https://make.fun/bounty/u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890)
 [![rank](https://make.fun/badge/u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890/rangga-jakti/mountain-roguelike/rank.svg)](https://make.fun/bounty/u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890)
 [![reward](https://make.fun/badge/u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890/rangga-jakti/mountain-roguelike/reward.svg)](https://make.fun/bounty/u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890)
 
-An original browser ASCII roguelike: a seeded mountain pass of nine
-connected regions, one `@` adventurer on keyboard turns, one quest per seed,
-gear that opens the way, and a pass that changes behind you. No libraries,
-no network, no external assets: the whole game is hand-written JavaScript
-and DOM `<pre>` text.
+An original browser ASCII roguelike on a 40x22 map: 9 regions, 10
+corridors, 3 seed quests, 3 gear gates (Warm Cloak, Rope, Lantern),
+4 foe types with real weaknesses, 6 foes a run plus 2 more after the
+avalanche, 20 HP, 3 potions, 5 food, one `@` on keyboard turns. No
+libraries, no network, no external assets: the whole game is
+hand-written JavaScript and DOM `<pre>` text.
 
 ## How to play
 

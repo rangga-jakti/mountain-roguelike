@@ -228,7 +228,8 @@ eq(JSON.stringify(s7.grid), JSON.stringify(s7b.grid), 'same seed builds the same
   ok(panel.join('\n').includes('Clue: unread'), 'panel shows the unread clue');
   ok(panel.join('\n').includes('Gear: none yet'), 'panel shows empty gear');
   ok(panel.every((l) => l.length <= PANEL_WIDTH), 'no panel line runs past 52 chars');
-  ok(renderTitle(st).join('\n').includes('WHEN THE MOUNTAIN CALLS'), 'title screen');
+  ok(renderTitle(st).join('\n').includes('PASSFALL'), 'title screen');
+  ok(panel.join('\n').includes('9 regions - 3 quests - 3 gear gates'), 'panel shows the inventory');
   ok(renderHelp().join('\n').includes('HOW TO PLAY'), 'help screen');
   const dead = newGame(7);
   die(dead, 'a test');

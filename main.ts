@@ -1,4 +1,5 @@
-// When the Mountain Calls: the hand-in program (Node 22, standard library only).
+// PASSFALL: finish the quest and the pass avalanches shut behind you.
+// The hand-in program (Node 22, standard library only).
 // The game is this directory's game/ folder, plain static files a desktop
 // browser loads offline (game/index.html and its ES modules, no library and
 // no network request), and the program hands it in. It copies game/ and
