@@ -1,5 +1,8 @@
 # PASSFALL
 
+40x22 ASCII roguelike, 9 regions, 10 corridors, 3 quests, 3 gear
+gates, 4 foe types, 6 foes, then 2 corridors avalanche shut.
+
 Finish the quest and the pass avalanches shut behind you: 2 corridors
 blocked, 1 rockfall shortcut, 2 fresh foes, and you still have to walk
 home alive.

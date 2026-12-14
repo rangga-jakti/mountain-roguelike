@@ -7,7 +7,7 @@ import {
   triggerReturnChange, adjacentEnemy, enemyAt, enterRegion, endTurn,
 } from './game/src/world.js';
 import { ENEMY_TYPES, enemyTurn, resolveWeakness, encounterOptions } from './game/src/combat.js';
-import { renderMap, renderPanel, renderTitle, renderOutcome, renderHelp, PANEL_WIDTH } from './game/src/render.js';
+import { renderMap, renderMapHtml, renderPanel, renderTitle, renderOutcome, renderHelp, PANEL_WIDTH } from './game/src/render.js';
 import { handleKey, MOVE_KEYS } from './game/src/input.js';
 import { stageShot } from './game/src/shots.js';
 
@@ -229,7 +229,14 @@ eq(JSON.stringify(s7.grid), JSON.stringify(s7b.grid), 'same seed builds the same
   ok(panel.join('\n').includes('Gear: none yet'), 'panel shows empty gear');
   ok(panel.every((l) => l.length <= PANEL_WIDTH), 'no panel line runs past 52 chars');
   ok(renderTitle(st).join('\n').includes('PASSFALL'), 'title screen');
-  ok(panel.join('\n').includes('9 regions - 3 quests - 3 gear gates'), 'panel shows the inventory');
+  ok(panel.join('\n').includes('40x22 ASCII roguelike - 9 regions'), 'panel shows the map inventory');
+  ok(panel.join('\n').includes('10 corridors - 3 quests - 3 gear gates'), 'panel shows the quest inventory');
+  ok(panel.join('\n').includes('4 foe types - 6 foes'), 'panel shows the foe inventory');
+  const mapHtml = renderMapHtml(st);
+  ok(mapHtml.includes('<span class="hero">@</span>'), 'coloured map marks the adventurer');
+  ok(mapHtml.includes('<span class="foe">g</span>'), 'coloured map marks a foe');
+  triggerReturnChange(st);
+  ok(renderMapHtml(st).includes('<span class="rubble">X</span>'), 'coloured map marks avalanche rubble');
   ok(renderHelp().join('\n').includes('HOW TO PLAY'), 'help screen');
   const dead = newGame(7);
   die(dead, 'a test');
