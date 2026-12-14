@@ -74,14 +74,47 @@ export function renderMap(state) {
   return lines;
 }
 
+/**
+ * The same map as HTML, with the actors and hazards coloured so the @, the
+ * foes, the gear, the quest marker and the avalanche rubble stay visible
+ * when a screenshot is shrunk. Only the 22 map rows are coloured; the dark
+ * warning line below them stays plain text.
+ */
+export function renderMapHtml(state) {
+  const classes = {
+    '@': 'hero',
+    b: 'foe',
+    g: 'foe',
+    w: 'foe',
+    B: 'foe',
+    C: 'gear',
+    R: 'gear',
+    L: 'gear',
+    T: 'gear',
+    '*': 'quest',
+    X: 'rubble',
+    '^': 'chasm',
+    '+': 'corridor',
+  };
+  return renderMap(state)
+    .map((line, row) => {
+      if (row >= MAP_H) return line;
+      return [...line]
+        .map((ch) => (classes[ch] ? `<span class="${classes[ch]}">${ch}</span>` : ch))
+        .join('');
+    })
+    .join('\n');
+}
+
 /** The side panel: seed, region, quest, clue, gear, HP, turns, encounter. */
 export function renderPanel(state) {
   const p = state.player;
   const region = REGIONS[p.region];
   const lines = [];
   lines.push('PASSFALL');
-  lines.push('9 regions - 3 quests - 3 gear gates');
-  lines.push('4 foe types - 6 foes - 10 corridors');
+  lines.push('40x22 ASCII roguelike - 9 regions');
+  lines.push('10 corridors - 3 quests - 3 gear gates');
+  lines.push('4 foe types - 6 foes');
   lines.push(`Seed ${state.seed}   Turn ${state.turns}`);
   lines.push(`Region ${p.region + 1}/9: ${region.name}`);
   if (region.danger === 'frozen') lines.push('Danger: freezing cold (Warm Cloak)');

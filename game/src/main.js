@@ -6,7 +6,7 @@ import { handleKey } from './input.js';
 import { stageShot } from './shots.js';
 import {
   SCREEN_OVER, SCREEN_PLAY, SCREEN_TITLE,
-  renderHelp, renderMap, renderOutcome, renderPanel, renderTitle,
+  renderHelp, renderMap, renderMapHtml, renderOutcome, renderPanel, renderTitle,
 } from './render.js';
 
 const DEFAULT_SEED = 20261212;
@@ -21,22 +21,27 @@ let shot = null;
 
 function draw() {
   if (!state) return;
-  let mapLines;
+  let mapLines = null;
+  let mapHtml = null;
   if (helpOpen) {
     mapLines = renderHelp();
   } else if (shot === 'cover' && state.phase === 'title') {
-    // The cover shows the title over the fresh map, quest panel beside it.
+    // The title shot shows the title over the fresh map, quest panel beside it.
     mapLines = renderTitle(state).slice(0, 12).concat(renderMap(state));
   } else if (state.phase === 'title') {
     mapLines = renderTitle(state);
   } else if (state.phase === 'over') {
     mapLines = renderOutcome(state);
   } else {
-    mapLines = renderMap(state);
+    // Play gets the large coloured map: the cover frame is the return scene,
+    // and the @, foes, gear and rubble must read at thumbnail size.
+    mapHtml = renderMapHtml(state);
   }
-  mapEl.textContent = mapLines.join('\n');
+  mapEl.className = mapHtml ? 'map-large' : '';
+  if (mapHtml) mapEl.innerHTML = mapHtml;
+  else mapEl.textContent = mapLines.join('\n');
   panelEl.textContent = renderPanel(state).join('\n');
-  seedEl.textContent = `Seed ${state.seed} - ${state.quest.title}`;
+  seedEl.textContent = `Seed ${state.seed} - ${state.quest.title} | @ you - red foes - blue gear - orange avalanche rubble`;
 }
 
 function start(seed) {
